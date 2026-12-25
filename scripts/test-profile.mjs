@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import app from '../worker/index.js';
+const response=await app.fetch(new Request('https://dot.test/',{headers:{'oai-authenticated-user-id':'profile-test','oai-authenticated-user-full-name':'Vishal%20Example','oai-authenticated-user-full-name-encoding':'percent-encoded-utf-8','oai-authenticated-user-email':'sample@example.test'}}));
+const html=await response.text();assert(html.includes('Vishal Example'));assert(html.includes('sample@example.test'));assert(!html.includes('__PROFILE_'));assert(html.includes('id="profilePopover"'));assert(html.includes('id="profileTop"'));assert(!html.includes('id="profileSide"'));
+const malicious=await app.fetch(new Request('https://dot.test/',{headers:{'oai-authenticated-user-id':'another','oai-authenticated-user-full-name':'<script>alert(1)</script>'}}));assert((await malicious.text()).includes('&lt;script&gt;'));assert.equal((await app.fetch(new Request('https://dot.test/'))).status,302);
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);const missing=[...new Set([...script.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]).filter(id=>!html.includes('id="'+id+'"')))];assert.deepEqual(missing,[]);console.log('PASS: profile details, escaping, controls, guest redirect, script syntax.');

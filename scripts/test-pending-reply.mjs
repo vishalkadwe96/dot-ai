@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import app from '../worker/index.js';
+class E{constructor(){this.children=[];this.attributes={};this.classList={add(){}}}setAttribute(k,v){this.attributes[k]=v}append(...x){this.children.push(...x)}}
+const root={dataset:{motion:'smooth'}};let delay=0;
+const c={document:{hidden:false,documentElement:root,createElement:()=>new E()},matchMedia:()=>({matches:false}),performance:{now:()=>100},setTimeout:(r,t)=>{delay=t;r()}};
+vm.createContext(c);vm.runInContext(fs.readFileSync('src/pending-reply.js','utf8'),c);
+assert.equal(c.pendingReplyLabel({}),'Dot is processing your message…');
+assert.match(c.pendingReplyLabel({imageContext:true}),/Creating/);
+assert.match(c.pendingReplyLabel({fileContext:true}),/Analyzing/);
+let row=new E(),bubble=new E();c.renderPendingReply({},row,bubble);
+assert.equal(bubble.attributes['aria-busy'],'true');assert.equal(bubble.children[0].attributes.role,'status');assert.equal(bubble.children[0].children[1].children[1].children.length,3);
+await c.finishPendingPresentation(0);assert.equal(delay,460);
+root.dataset.motion='lite';delay=0;await c.finishPendingPresentation(0);assert.equal(delay,0);
+const html=await(await app.fetch(new Request('https://dot.test/',{headers:{'oai-authenticated-user-id':'pending-test'}}))).text();
+assert(html.includes('if(msg.pending&&!msg.streaming){renderPendingReply(msg,row,b)}'));
+assert(html.includes('if(!pending.streaming)await finishPendingPresentation(shownAt,replyLanguage);delete pending.streaming;delete pending.pending'));
+assert(html.includes('await finishPendingPresentation(shownAt);'));
+assert(html.includes('filter(m=>!m.pending)'));
+console.log('PASS: actual pending state, three dots, image/file status, reply reveal and Lite bypass.');

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const sandbox={};vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync('src/prompt-suggestions.js','utf8'),sandbox);
+const suggest=(draft,history=[])=>Array.from(sandbox.suggestPrompts(draft,history));
+assert.equal(suggest('',[]).length,0);
+assert.equal(suggest('python')[0],'Give me a Python project idea');
+assert.equal(suggest('fraud')[0],'Explain credit card fraud detection');
+assert.equal(suggest('वेबसाइट')[0],'How to build a chatbot website');
+assert.equal(suggest('unknownxyz').length,0);
+const next=suggest('',[{role:'user',text:'Explain movie genre classification'},{role:'assistant',text:'Example response'}]);
+assert(!next.includes('Explain movie genre classification'));
+assert.equal(next[0],'Give me a Python project idea');
+assert.equal(new Set(next).size,next.length);
+console.log('PASS: local prompt ranking, Hindi keywords, contextual follow-up, unknown draft and no repeat.');

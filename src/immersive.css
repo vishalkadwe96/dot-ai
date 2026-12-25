@@ -1,0 +1,53 @@
+/* Two visual-only CSS scenes. No WebGL, canvas, video or image fetch. */
+.immersive-scene{display:none;position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;z-index:0;perspective:850px;--depth-x:0px;--depth-y:0px;--depth-scroll:0px}
+:is([data-interface=nebula],[data-interface=sky]) .home-view[data-workspace=chat] .immersive-scene{display:block}
+.immersive-aurora,.immersive-horizon,.immersive-planet,.immersive-star{position:absolute;pointer-events:none}
+.immersive-aurora{inset:-12%;transform:translate3d(calc(var(--depth-x)*.6),calc(var(--depth-y)*.5 + var(--depth-scroll)*.25),0);transition:transform .24s ease-out}
+.immersive-horizon{transform:translate3d(calc(var(--depth-x)*.8),calc(var(--depth-y)*.55 + var(--depth-scroll)*.5),0);transition:transform .22s ease-out}
+.immersive-planet{border-radius:50%;transform:translate3d(var(--depth-x),calc(var(--depth-y) + var(--depth-scroll)),0);transition:transform .22s ease-out;isolation:isolate}
+.immersive-ring{position:absolute;inset:31% -29%;border:1px solid currentColor;border-radius:50%;transform:rotate(-23deg);opacity:.65}
+.immersive-ring.inner{inset:36% -17%;transform:rotate(20deg);opacity:.34}
+.immersive-glint{position:absolute;inset:7%;border-radius:50%;border-top:1px solid #ffffffb8;border-left:1px solid #ffffff45;border-right:1px solid transparent;border-bottom:1px solid transparent;transform:rotate(-34deg)}
+.immersive-star{width:4px;height:4px;background:currentColor;border-radius:50%;transform:translate3d(calc(var(--depth-x)*1.1),calc(var(--depth-y)*1.1 + var(--depth-scroll)),0)}
+[data-interface=nebula] .immersive-aurora{background:conic-gradient(from 218deg at 97% 0%,transparent 0deg,#a855f71a 17deg,#b77afa55 26deg,#e5b4ff80 31deg,#8d57ed33 36deg,#2b185f00 48deg,transparent 360deg),radial-gradient(ellipse at 88% 2%,#61348154,transparent 44%)}
+[data-interface=nebula] .immersive-horizon{width:85%;height:42%;right:-39%;top:11%;border:1px solid #9664c13d;border-radius:50%;box-shadow:inset 0 0 45px #8756c719;rotate:-24deg}
+[data-interface=nebula] .immersive-planet{width:clamp(170px,28vw,400px);aspect-ratio:1;right:-13%;bottom:2%;color:#c692ff7a;background:radial-gradient(ellipse at 29% 22%,#c9a0ff 0%,#8751bb 9%,#49316e 32%,#20162e 65%,#100c18 90%);box-shadow:inset 2px 2px 5px #d8a5ed60,inset -14px -20px 35px #0a051acc,0 0 52px #a855f72b;opacity:.68}
+[data-interface=nebula] .immersive-star{color:#c9a6fb;box-shadow:0 0 8px #bc8bf7aa}
+[data-interface=nebula] .star-a{left:13%;top:24%}[data-interface=nebula] .star-b{right:20%;top:30%}[data-interface=nebula] .star-c{right:12%;bottom:38%}
+[data-interface=nebula] .home-view .workspace{background:radial-gradient(ellipse at 93% 10%,#3c244d80,transparent 45%),#16111b}
+[data-interface=nebula] .home-view .nebula-intro{position:relative;z-index:2}
+[data-interface=nebula] .alt-prompt{background:#231e27f7;box-shadow:0 12px 25px #05020c32}
+[data-interface=sky] .immersive-aurora{background:radial-gradient(ellipse at 10% 25%,#ffffffcf,transparent 39%),radial-gradient(ellipse at 83% 24%,#ffffffad,transparent 37%),radial-gradient(ellipse at 53% 51%,#b9d7ff55,transparent 52%);opacity:.8}
+[data-interface=sky] .immersive-horizon{left:-15%;right:-15%;top:-16%;height:65%;border-radius:0 0 50% 50%;border-bottom:1px solid #8cb9f488;background:linear-gradient(180deg,#ffffff00,#c3d9fd28);box-shadow:0 18px 46px #a2c8f52a}
+[data-interface=sky] .immersive-planet{right:-4%;bottom:-22%;width:clamp(200px,30vw,440px);aspect-ratio:1;color:#7faee380;background:radial-gradient(ellipse at 22% 10%,#fff 0 8%,#ffffffb0 13%,transparent 23%),radial-gradient(ellipse at 59% 77%,#2864b8 0%,#70a2df 28%,transparent 50%),radial-gradient(ellipse at 45% 30%,#ecf7ff,#9ec5f0 40%,#3978bf 66%,#173d74 87%);box-shadow:inset 4px 8px 13px #ffffffaa,inset -15px -17px 29px #194d8b85,0 18px 40px #819dd33c;opacity:.47}
+[data-interface=sky] .immersive-star{color:#fff;box-shadow:0 0 0 3px #86b2ef38}
+[data-interface=sky] .star-a{left:19%;top:23%}[data-interface=sky] .star-b{right:18%;top:32%}[data-interface=sky] .star-c{right:14%;bottom:25%}
+[data-interface=sky] .sky-intro,[data-interface=sky] .sky-prompts{position:relative;z-index:2}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .chat-stage{perspective:1000px}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .composebox{position:relative;z-index:3}
+[data-interface=sky] .home-view .composebox{box-shadow:0 16px 36px #5d90d027,0 0 0 1px #d5e5f97d}
+[data-interface=nebula] .home-view .composebox{box-shadow:0 18px 50px #0b061c90,0 0 26px #a855f728}
+@media(hover:hover) and (pointer:fine){
+ [data-interface=nebula]:not([data-motion=lite]) .alt-prompt:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 13px 30px #9f60ed38}
+ [data-interface=sky]:not([data-motion=lite]) .sky-prompts button:hover{transform:translateY(-3px);box-shadow:0 6px 20px #8bafeb3f}
+}
+/* The idle flow is independent of cursor parallax. Animate only compositor
+   translate/rotate/opacity; do not animate gradients, shadows, or layout. */
+@keyframes planet-drift{0%,100%{translate:0 0;rotate:0deg}25%{translate:-9px -16px;rotate:-2deg}50%{translate:-18px -29px;rotate:-4deg}75%{translate:-8px -14px;rotate:-2deg}}
+@keyframes aurora-flow{0%,100%{translate:0 0;rotate:0deg;opacity:.78}50%{translate:-18px 25px;rotate:2.6deg;opacity:1}}
+@keyframes horizon-flow{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes starlight-flow{0%,100%{opacity:.45;scale:1}50%{opacity:1;scale:1.35}}
+[data-motion=smooth] .immersive-scene.is-visible .immersive-planet{animation:planet-drift 7.5s ease-in-out infinite}
+[data-motion=smooth] .immersive-scene.is-visible .immersive-aurora{animation:aurora-flow 9s ease-in-out infinite}
+[data-motion=enhanced] .immersive-scene.is-visible .immersive-planet{animation:planet-drift 5.8s ease-in-out infinite}
+[data-motion=enhanced] .immersive-scene.is-visible .immersive-aurora{animation:aurora-flow 7s ease-in-out infinite}
+[data-motion=enhanced] .immersive-scene.is-visible .immersive-horizon{animation:horizon-flow 8s ease-in-out infinite}
+[data-motion=enhanced] .immersive-scene.is-visible .immersive-star{animation:starlight-flow 4s ease-in-out infinite}
+[data-motion=enhanced] .immersive-scene.is-visible .star-b{animation-delay:-1.3s}
+[data-motion=enhanced] .immersive-scene.is-visible .star-c{animation-delay:-2.6s}
+[data-motion=lite] .immersive-scene{--depth-x:0px!important;--depth-y:0px!important;--depth-scroll:0px!important}
+[data-motion=lite] .immersive-planet{opacity:.3;box-shadow:none}
+[data-motion=lite] .immersive-aurora,[data-motion=lite] .immersive-horizon,[data-motion=lite] .immersive-planet,[data-motion=lite] .immersive-star{transform:none!important;translate:none!important;rotate:none!important;scale:none!important;animation:none!important;transition:none!important}
+[data-motion=lite] .immersive-ring,[data-motion=lite] .immersive-star{display:none}
+@media(max-width:720px){[data-interface=nebula] .immersive-planet{right:-25%;opacity:.3}[data-interface=sky] .immersive-planet{right:-22%;bottom:-11%;opacity:.27}.immersive-ring{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.immersive-scene *{transform:none!important;translate:none!important;rotate:none!important;scale:none!important;animation:none!important;transition:none!important}.immersive-star{display:none}}

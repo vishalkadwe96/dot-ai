@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import app from '../worker/index.js';
+const html=await(await app.fetch(new Request('https://dot.test/',{headers:{'oai-authenticated-user-id':'test'}}))).text();
+const release=JSON.parse(fs.readFileSync('src/release.json','utf8'));
+assert(html.includes('Personal workspace · v'+release.version));
+for(const label of ['Chat','Images','Gallery','Ask Q&amp;A','History'])assert(html.includes('class="rail-label">'+label+'</span>'));
+assert.match(html,/id="toolHost"/);
+assert.match(html,/showToolWorkspace\('images'\)/);
+assert.match(html,/showToolWorkspace\('gallery'\)/);
+assert.match(html,/showToolWorkspace\('knowledge'\)/);
+assert.match(html,/if\(selected&&!panel.open\)panel.show\(\)/);
+assert.doesNotMatch(html,/\$\('imageStudio'\)\.showModal\(\)/);
+assert.doesNotMatch(html,/knowledgeDialog.showModal\(\)/);
+assert.match(html,/aria-current/);
+console.log('PASS: labeled navigation, explicit nonmodal tool switching, current release.');

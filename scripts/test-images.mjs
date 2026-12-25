@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import app from '../worker/index.js';
+const req=(body,id='image-tester',origin='https://dot.test')=>app.fetch(new Request('https://dot.test/api/image',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,...(id?{'oai-authenticated-user-id':id}:{})},body:JSON.stringify(body)}));
+const body={prompt:'A blue teacup',shape:'square'};
+assert.equal((await req(body,null)).status,401);
+assert.equal((await req(body,'image-tester','https://evil.test')).status,403);
+assert.equal((await req({...body,shape:'giant'})).status,400);
+assert.equal((await req({...body,prompt:'x'.repeat(601)})).status,400);
+globalThis.fetch=async(url,options)=>{assert.equal(url,'https://image.pollinations.ai/prompt/A%20blue%20teacup?width=768&height=768');assert(!options.headers.Authorization);return new Response(Uint8Array.from([255,216,255,224,0,0,255,217]),{headers:{'content-type':'image/jpeg'}})};
+const image=await req(body);assert.equal(image.status,200);assert.equal(image.headers.get('content-type'),'image/jpeg');assert.equal(image.headers.get('cache-control'),'no-store, private');assert.equal((await image.arrayBuffer()).byteLength,8);
+const limited=await req(body);assert.equal(limited.status,429);assert(Number(limited.headers.get('retry-after'))>0);
+console.log('PASS: image endpoint auth, prompt/size checks, fixed free-provider request, bytes, cooldown.');

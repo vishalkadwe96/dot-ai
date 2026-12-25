@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing &amp; Plans | Dot AI</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#231d32;background:#f5f3f9;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 12% 0%,#fce1ec,transparent 50%),radial-gradient(ellipse at 88% 85%,#d8eff8,transparent 50%),#f6f4fa}
+.wrap{max-width:1060px;margin:0 auto;padding:24px 20px 64px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.brand{font-size:22px;font-weight:750;letter-spacing:-.04em}.brand span{color:#80008c}
+nav{display:flex;gap:8px}
+nav a{text-decoration:none;color:#3d2f52;background:#ffffffcc;border:1px solid #e6dcef;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px;letter-spacing:-.05em}
+.hero p{color:#665e78;margin:0 0 18px}
+.toggle{display:inline-flex;background:#ffffffc7;border:1px solid #e5dbee;border-radius:30px;padding:4px;gap:4px}
+.toggle button{border:0;background:transparent;padding:7px 16px;border-radius:24px;font-weight:650;font-size:13px;cursor:pointer;color:#5d5370}
+.toggle button.active{background:#80008c;color:#fff}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.plan{background:#ffffffe0;border:1px solid #fff;border-radius:22px;padding:24px;box-shadow:0 12px 36px #5d457516;display:flex;flex-direction:column}
+.plan.popular{border:2px solid #9b4dca;box-shadow:0 16px 42px #80008c24}
+.badge{display:inline-block;align-self:flex-start;background:#f2e2fa;color:#7d2192;font-size:11px;font-weight:750;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.plan h2{margin:0;font-size:21px}.price{font-size:34px;font-weight:800;margin:10px 0 4px;letter-spacing:-.04em}
+.price span{font-size:14px;font-weight:500;color:#6d6480}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
+.plan li{padding:6px 0;font-size:14px;color:#3f3654}.plan li::before{content:"✓ ";color:#80008c;font-weight:800}
+.cta{border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer;background:linear-gradient(100deg,#80008c,#aa39a8);color:#fff}
+.cta.secondary{background:#efe8f5;color:#4a3360}
+dialog{border:1px solid #e4d8ef;border-radius:20px;max-width:440px;width:calc(100% - 28px);padding:22px;box-shadow:0 20px 60px #0003}
+dialog::backdrop{background:#0006}
+.pay-opt{display:flex;gap:8px;margin:14px 0}
+.pay-opt button{flex:1;padding:10px;border-radius:10px;border:1px solid #d9cbe6;background:#f8f5fb;font-weight:650;cursor:pointer}
+.note{font-size:12px;color:#6d6480;line-height:1.5;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Dot<span> AI</span> · Pricing</div>
+    <nav>
+      <a href="/">← Back to Chat</a>
+      <a href="/admin">Admin</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <h1>Simple, transparent plans.</h1>
+    <p>Start free and upgrade when your team needs more power.</p>
+    <div class="toggle" role="group" aria-label="Billing cycle">
+      <button type="button" id="billMonth" class="active">Monthly</button>
+      <button type="button" id="billYear">Yearly (Save 20%)</button>
+    </div>
+  </section>
+  <section class="plans">
+    <article class="plan">
+      <h2>Free</h2>
+      <div class="price">₹0 <span>/ month</span></div>
+      <ul>
+        <li>Fast chat (GPT OSS 20B)</li>
+        <li>Basic image generation</li>
+        <li>Local browser history &amp; FAQs</li>
+        <li>PDF / text analysis</li>
+      </ul>
+      <a class="cta secondary" href="/" style="text-align:center;text-decoration:none">Current Plan</a>
+    </article>
+    <article class="plan popular">
+      <span class="badge">MOST POPULAR</span>
+      <h2>Pro</h2>
+      <div class="price" id="proPrice">₹499 <span>/ month</span></div>
+      <ul>
+        <li>All models: 120B &amp; Qwen Vision</li>
+        <li>Priority streaming &amp; higher quota</li>
+        <li>HD image generation (low cooldown)</li>
+        <li>Whisper STT &amp; Orpheus Voice</li>
+        <li>Cloud sync (when connected)</li>
+      </ul>
+      <button type="button" class="cta" data-plan="Pro">Upgrade to Pro</button>
+    </article>
+    <article class="plan">
+      <h2>Business</h2>
+      <div class="price" id="bizPrice">₹1,999 <span>/ month</span></div>
+      <ul>
+        <li>Everything in Pro for teams</li>
+        <li>Shared Knowledge Base &amp; SSO</li>
+        <li>Embeddable website chatbot widget</li>
+        <li>Admin usage &amp; analytics dashboard</li>
+        <li>Priority support</li>
+      </ul>
+      <button type="button" class="cta" data-plan="Business">Choose Business</button>
+    </article>
+  </section>
+</div>
+<dialog id="checkoutModal">
+  <h2 id="coTitle" style="margin:0 0 6px">Checkout</h2>
+  <p id="coSummary" style="margin:0 0 10px;color:#5e5570;font-size:14px"></p>
+  <div class="pay-opt">
+    <button type="button" data-pay="UPI / Razorpay">UPI / Razorpay</button>
+    <button type="button" data-pay="Card / Stripe">Card / Stripe</button>
+  </div>
+  <p id="coStatus" class="note">Preview checkout — live payments activate once you add Razorpay or Stripe keys to your backend.</p>
+  <button type="button" id="coClose" class="cta secondary" style="width:100%;margin-top:8px">Close</button>
+</dialog>
+<script>
+let yearly=false;
+const bm=document.getElementById('billMonth'),by=document.getElementById('billYear');
+function syncPrices(){
+  bm.classList.toggle('active',!yearly);by.classList.toggle('active',yearly);
+  document.getElementById('proPrice').innerHTML=(yearly?'₹399':'₹499')+' <span>/ month</span>';
+  document.getElementById('bizPrice').innerHTML=(yearly?'₹1,599':'₹1,999')+' <span>/ month</span>';
+}
+bm.onclick=()=>{yearly=false;syncPrices()};by.onclick=()=>{yearly=true;syncPrices()};
+const modal=document.getElementById('checkoutModal');
+document.querySelectorAll('[data-plan]').forEach(btn=>btn.onclick=()=>{
+  const p=btn.dataset.plan;
+  const amt=p==='Pro'?(yearly?'₹399/mo':'₹499/mo'):(yearly?'₹1,599/mo':'₹1,999/mo');
+  document.getElementById('coTitle').textContent='Upgrade to '+p;
+  document.getElementById('coSummary').textContent=p+' plan · '+amt+(yearly?' (billed yearly)':' (billed monthly)');
+  document.getElementById('coStatus').textContent='Preview checkout — live payments activate once you connect Razorpay or Stripe keys.';
+  modal.showModal();
+});
+document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{
+  document.getElementById('coStatus').textContent='Selected '+b.dataset.pay+'. Add your payment gateway secret keys to enable real charges.';
+});
+document.getElementById('coClose').onclick=()=>modal.close();
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+/* Interface selection: local, lightweight, no template scripts or external fonts. */
+.interface-brand,.interface-new,.interface-intro,.interface-prompts,.interface-composer-tools{display:none}
+.interface-picker{margin:0 0 14px;padding:0;border:0;min-width:0}
+.interface-picker legend{font-weight:750;font-size:13px;padding:0}
+.interface-picker>p{font-size:11px;color:var(--muted);line-height:1.45;margin:4px 0 9px}
+.interface-choice{width:100%;display:grid;grid-template-columns:61px minmax(0,1fr) 16px;gap:8px;align-items:center;text-align:left;padding:7px;margin:5px 0;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
+.interface-choice:hover{border-color:var(--pink);transform:none}
+.interface-choice[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.interface-choice strong{font-size:12px;display:block}.interface-choice small{font-size:10px;display:block;line-height:1.25}
+.interface-check{visibility:hidden;color:var(--pink);font-weight:800}.interface-choice[aria-pressed=true] .interface-check{visibility:visible}
+.interface-thumb{display:block;width:60px;height:36px;border:1px solid #a8a2ad60;border-radius:5px;position:relative;overflow:hidden}
+.interface-thumb i{position:absolute;inset:0 auto 0 0;width:23%;background:#ffffff45;border-right:1px solid #a8a2ad60}
+.interface-thumb b{position:absolute;left:36%;right:15%;bottom:5px;height:6px;border:1px solid #fff8;border-radius:3px;background:#fff6}
+.interface-thumb::before{content:"";position:absolute;left:52%;top:8px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff,#d98fcd 40%,#80d7e4)}
+.pink-thumb{background:linear-gradient(135deg,#f6dce9,#dcecf7)}
+.nebula-thumb{background:radial-gradient(ellipse at 100% 0,#7a4eb6,#16111b 65%)}.nebula-thumb i{background:#110c15}.nebula-thumb b{background:#25202c;border-color:#b76dff}.nebula-thumb::before{background:radial-gradient(circle,#ddb7ff,#6b319f)}
+.sky-thumb{background:linear-gradient(180deg,#d6e7ff,#fff 65%)}.sky-thumb i{inset:0 0 auto;width:auto;height:5px;background:#fff}.sky-thumb b{left:17%;right:17%;background:#fff;border-color:#9ebdf5}.sky-thumb::before{left:43%;width:15px;height:4px;border-radius:3px;background:#175cd3;top:13px}
+[data-interface=nebula] .pink-appearance,[data-interface=sky] .pink-appearance{display:none}
+[data-interface=nebula]{color-scheme:dark;--bg:#16111b;--ink:#f1e9f4;--muted:#bdb1c4;--line:#4d4354;--glass:#231e27;--soft:#1f1a23;--pink:#ddb7ff;--violet:#cba4f1;--user:#392c48;--card-border:#4d4354;--gridline:transparent;--shadow:0 16px 44px #0004;--accent-action:#8550c9;--alt-surface:#16111b;--alt-panel:#231e27}
+[data-interface=sky]{color-scheme:light;--bg:#f6f9ff;--ink:#0f172a;--muted:#475569;--line:#dce6f7;--glass:#fff;--soft:#f2f6fc;--pink:#175cd3;--violet:#175cd3;--user:#e8f0fe;--card-border:#dce6f7;--gridline:transparent;--shadow:0 16px 36px #7896c51a;--accent-action:#175cd3;--alt-surface:#fff;--alt-panel:#fff}
+:is([data-interface=nebula],[data-interface=sky]) .background-card,:is([data-interface=nebula],[data-interface=sky]) .scene-decor{display:none}
+[data-interface=nebula] body{background:#110c15}
+[data-interface=sky] body{background:#f6f9ff}
+:is([data-interface=nebula],[data-interface=sky]) .app{width:100%;height:100dvh;margin:0;max-width:none;border:0;border-radius:0;box-shadow:none;background:var(--alt-surface)}
+:is([data-interface=nebula],[data-interface=sky]) .rail{border:0;box-shadow:none;margin:0;border-radius:0;background:var(--alt-panel)}
+:is([data-interface=nebula],[data-interface=sky]) .sidebar{background:var(--alt-panel);border-color:var(--line)}
+:is([data-interface=nebula],[data-interface=sky]) .new{background:var(--alt-panel);color:var(--ink);border-color:var(--pink);box-shadow:none}
+:is([data-interface=nebula],[data-interface=sky]) .new:hover{background:var(--user);color:var(--ink)}
+:is([data-interface=nebula],[data-interface=sky]) .search{background:var(--soft);border-color:var(--line)}
+:is([data-interface=nebula],[data-interface=sky]) .railnav .iconbtn.active{background:var(--user);border-color:var(--line);color:var(--pink);box-shadow:none}
+:is([data-interface=nebula],[data-interface=sky]) .railnav .iconbtn:hover{background:var(--user);border-color:var(--line);color:var(--pink)}
+:is([data-interface=nebula],[data-interface=sky]) .top{background:var(--alt-surface);border-color:var(--line);padding:10px 22px;min-height:56px}
+:is([data-interface=nebula],[data-interface=sky]) .top-separator{background:var(--line)}
+:is([data-interface=nebula],[data-interface=sky]) .top-profile,:is([data-interface=nebula],[data-interface=sky]) .profile-large-avatar{background:var(--accent-action);border-color:var(--line);box-shadow:none}
+:is([data-interface=nebula],[data-interface=sky]) .live-open,:is([data-interface=nebula],[data-interface=sky]) .export-open,:is([data-interface=nebula],[data-interface=sky]) .motion-chip{background:var(--glass);border-color:var(--line);color:var(--pink)}
+:is([data-interface=nebula],[data-interface=sky]) .workspace{background:var(--alt-surface);isolation:isolate}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .chat-stage{flex:1;align-self:stretch;width:100%;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:none;animation:none}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .chat-stage::before{display:none}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .feed{flex:1;min-height:0;display:flex;flex-direction:column}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .welcome{width:100%;max-width:920px;min-height:100%;margin:auto;padding:24px 28px;display:flex;justify-content:center}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .hero{width:100%;padding:0}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .hero>.workspace-kicker,:is([data-interface=nebula],[data-interface=sky]) .home-view .hero>h2,:is([data-interface=nebula],[data-interface=sky]) .home-view .hero>p,:is([data-interface=nebula],[data-interface=sky]) .home-view .hero>.quick-label,:is([data-interface=nebula],[data-interface=sky]) .home-view .hero>.grid{display:none}
+:is([data-interface=nebula],[data-interface=sky]) .interface-intro h2{font-size:clamp(30px,4vw,48px);font-weight:570;letter-spacing:-.045em;line-height:1.1;margin:14px 0 12px;color:var(--ink)}
+:is([data-interface=nebula],[data-interface=sky]) .interface-intro p{font-size:15px;color:var(--muted);line-height:1.55}
+[data-interface=nebula] .home-view .workspace{background:radial-gradient(ellipse at 94% 0,#50326566 0,transparent 43%),#16111b}
+[data-interface=nebula] .nebula-intro{display:block;order:1}
+[data-interface=nebula] .nebula-intro p{font-size:16px;font-weight:550}
+[data-interface=nebula] .orb-stage{height:100px;width:100%;order:0;perspective:none}
+[data-interface=nebula] .orb-stage::before,[data-interface=nebula] .orb-orbit,[data-interface=nebula] .orbit-dot,[data-interface=nebula] .orb-reflection,[data-interface=nebula] .orb-shadow,[data-interface=nebula] .orb-halo{display:none}
+[data-interface=nebula] .orb-stage .orb-zone{height:88px;width:160px;transform:none!important}
+[data-interface=nebula] .orb-zone .orb{height:57px;width:57px;border:1px solid #b76dff;box-shadow:0 0 22px #a855f76b;background:radial-gradient(ellipse at 30% 17%,#c994fa,#63368e 45%,#35203e);animation:none!important}
+[data-interface=nebula] .orb:before{display:none}
+[data-interface=nebula] .orb:after{inset:12px 5px 16px;border:3px solid #ddb7ff;border-left-color:transparent;box-shadow:none;transform:rotate(-32deg)}
+[data-interface=nebula] .orb-stage .orb-caption{background:none;border:0;box-shadow:none;color:var(--muted);font-size:10px;bottom:-1px;padding:0}
+[data-interface=nebula] .nebula-prompts{display:grid;order:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:760px;margin-top:22px}
+[data-interface=nebula] .alt-prompt{background:#231e27;border:1px solid #4d4354;border-radius:13px;text-align:left;padding:14px 16px;min-height:102px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;color:#dfd3e5;line-height:1.45}
+[data-interface=nebula] .alt-prompt span{color:#cfa8ef;font-size:18px;margin-top:10px}
+[data-interface=nebula] .alt-prompt:hover{border-color:#b76dff;background:#2e2832}
+[data-interface=sky] .home-view .workspace{background:#fff}
+[data-interface=sky] .home-view .workspace::before{position:absolute;content:"";z-index:0;pointer-events:none;left:-17%;right:-17%;top:-22%;height:65%;border-radius:0 0 50% 50%;border-bottom:2px solid #bcd4fc;background:radial-gradient(ellipse at 50% 6%,#dceaff,#edf4ff 67%,#f3f7fe);box-shadow:0 30px 70px #dbe9fc66}
+[data-interface=sky] .sky-intro{display:block}
+[data-interface=sky] .sky-intro>span{display:inline-block;font-size:12px;padding:4px 14px;background:#fff;border:1px solid #d6e4fa;border-radius:30px;color:#475569}
+[data-interface=sky] .sky-intro h2{font-weight:660;font-size:clamp(31px,4vw,48px);margin:19px 0 12px}
+[data-interface=sky] .sky-intro button{display:inline-block;margin-top:20px;padding:11px 23px;border-radius:11px;background:#175cd3;color:#fff;font-weight:650;font-size:14px}
+[data-interface=sky] .orb-stage{display:none}
+[data-interface=sky] .sky-prompts{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:22px}
+[data-interface=sky] .sky-prompts button{font-size:12px;color:#334155;border:1px solid #cfdff8;background:#fff;border-radius:20px;padding:5px 12px}
+[data-interface=sky] .sky-prompts button:hover{background:#e8f0fe;color:#175cd3}
+:is([data-interface=nebula],[data-interface=sky]) .composer{background:var(--alt-surface);border:0;padding:12px 24px 16px}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .composer{background:none;padding:12px 24px 16px}
+:is([data-interface=nebula],[data-interface=sky]) .composebox{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:7px 9px;align-items:center;padding:11px 14px;border:1px solid var(--line);border-radius:18px;background:var(--alt-panel);box-shadow:var(--shadow);max-width:780px}
+:is([data-interface=nebula],[data-interface=sky]) .home-view .composebox{background:var(--alt-panel);border-color:var(--line);box-shadow:var(--shadow);padding:11px 14px;border-radius:18px}
+:is([data-interface=nebula],[data-interface=sky]) .composebox textarea{grid-row:1;grid-column:1/-1;width:100%;min-height:48px;max-height:130px;padding:10px 12px;font-size:15px;background:var(--soft);border-radius:10px;color:var(--ink)}
+:is([data-interface=nebula],[data-interface=sky]) .composebox #attachFile{grid-row:2;grid-column:1}
+:is([data-interface=nebula],[data-interface=sky]) .interface-composer-tools{display:flex;align-items:center;gap:4px;grid-row:2;grid-column:2;min-width:0}
+.interface-composer-tools button{font-size:12px;white-space:nowrap;color:var(--muted);padding:7px 8px;border-radius:8px}
+.interface-composer-tools button:hover{background:var(--user);color:var(--pink)}
+:is([data-interface=nebula],[data-interface=sky]) .composebox #voice{grid-row:2;grid-column:3}
+:is([data-interface=nebula],[data-interface=sky]) .composebox .send{grid-row:2;grid-column:4;background:var(--accent-action);color:white;border-radius:11px}
+:is([data-interface=nebula],[data-interface=sky]) .composebox :is(.voice-btn,.attach-btn){background:var(--soft);border-color:var(--line);color:var(--pink)}
+:is([data-interface=nebula],[data-interface=sky]) .composebox:focus-within{outline:1px solid var(--pink);box-shadow:var(--shadow)}
+[data-interface=nebula] .composebox,[data-interface=nebula] .home-view .composebox{border-color:#a855f7;box-shadow:0 0 24px #a855f719}
+[data-interface=nebula] .composebox textarea{background:#231e27}
+[data-interface=sky] .composebox textarea{background:#f2f6fc;border:1px solid #e1eaf8}
+:is([data-interface=nebula],[data-interface=sky]) .foot{color:var(--muted)}
+:is([data-interface=nebula],[data-interface=sky]) .message .bubble{background:var(--glass);border-color:var(--line);box-shadow:none}
+:is([data-interface=nebula],[data-interface=sky]) .user-message .bubble{background:var(--user)}
+:is([data-interface=nebula],[data-interface=sky]) .botmark,:is([data-interface=nebula],[data-interface=sky]) .logo{background:var(--accent-action);color:#fff;box-shadow:none}
+:is([data-interface=nebula],[data-interface=sky]) #toolHost{background:var(--alt-surface)}
+:is([data-interface=nebula],[data-interface=sky]) #toolHost .workspace-tool,:is([data-interface=nebula],[data-interface=sky]) .modal,:is([data-interface=nebula],[data-interface=sky]) .profile-popover{background:var(--alt-panel);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow)}
+:is([data-interface=nebula],[data-interface=sky]) .modal::backdrop{background:#0f172a66}
+:is([data-interface=nebula],[data-interface=sky]) :is(.image-canvas,.gallery-card,.gallery-picture,.live-transcripts section,.model-card,.model-setup,.about-mode,.file-panel,.stat-card,.overview-list,.export-preview,.kb-panel,.kb-entry,.kb-banner,.kb-test-result){background:var(--soft);border-color:var(--line);color:var(--ink)}
+:is([data-interface=nebula],[data-interface=sky]) :is(.profile-option-icon,.file-symbol,.about-release){color:var(--pink);background:var(--user);border-color:var(--line)}
+:is([data-interface=nebula],[data-interface=sky]) :is(.profile-option:hover,.file-actions button:hover){background:var(--user);color:var(--ink)}
+:is([data-interface=nebula],[data-interface=sky]) :is(.modal input:not([type=checkbox]),.modal textarea,.modal select,.gallery-controls input,.gallery-controls select,.suggestion-chip,.image-examples button,.file-actions button,.model-actions button,.gallery-action,.export-actions button,.chat-image-download,.chat-image-again,.secondary-btn,.live-end){background:var(--glass);border-color:var(--line);color:var(--ink)}
+:is([data-interface=nebula],[data-interface=sky]) :is(.modal #generateImage,.modal .live-toggle,.modal .kb-primary,.modal #close){background:var(--accent-action);color:#fff}
+:is([data-interface=nebula],[data-interface=sky]) :is(.modal a,.image-download,.model-setup a,.live-transcripts small,.eyebrow){color:var(--pink)}
+:is([data-interface=nebula],[data-interface=sky]) .image-download{background:var(--user);border-color:var(--line)}
+/* Dark reference: one integrated left column, compact nav over real history. */
+@media(min-width:931px){
+ [data-interface=nebula] .app{grid-template-columns:255px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ [data-interface=nebula] .rail{grid-area:1/1/2/2;display:grid;grid-template-columns:37px minmax(0,1fr);align-content:start;gap:10px;min-height:0;padding:16px;background:#110c15;border-right:1px solid var(--line);overflow:visible}
+ [data-interface=nebula] .interface-brand{display:block;font-size:18px;font-weight:650;align-self:center}
+ [data-interface=nebula] .interface-new{display:block;grid-column:1/-1;padding:7px;border:1px solid #a855f7;border-radius:20px;color:var(--ink);font-size:14px}
+ [data-interface=nebula] .railnav{grid-column:1/-1;margin:0;gap:3px}
+ [data-interface=nebula] .railnav .iconbtn{height:34px;flex-direction:row;justify-content:flex-start;padding:5px 10px;gap:12px;border-radius:8px}
+ [data-interface=nebula] .railnav .rail-label{font-size:14px;font-weight:500}
+ [data-interface=nebula] .sidebar{grid-area:2/1/3/2;background:#110c15;padding:4px 16px 14px}
+ [data-interface=nebula] .sidebar .brand,[data-interface=nebula] .sidebar .new{display:none}
+ [data-interface=nebula] .sidebar .search{margin-top:0}
+ [data-interface=nebula] #mainWorkspace{grid-area:1/2/3/3}
+ [data-interface=nebula] .app.collapsed{grid-template-columns:68px minmax(0,1fr)}
+ [data-interface=nebula] .app.collapsed .rail{grid-row:1/3;display:flex;align-items:center;padding:14px 5px}
+ [data-interface=nebula] .app.collapsed .interface-brand,[data-interface=nebula] .app.collapsed .interface-new{display:none}
+ [data-interface=nebula] .app.collapsed .railnav{margin:auto 0}
+ [data-interface=nebula] .app.collapsed .railnav .iconbtn{height:52px;flex-direction:column;justify-content:center;padding:4px;gap:2px}
+ [data-interface=nebula] .app.collapsed .railnav .rail-label{font-size:10px}
+ /* Blue reference: horizontal navigation and optional history drawer. */
+ [data-interface=sky] .app{grid-template-columns:250px minmax(0,1fr);grid-template-rows:66px minmax(0,1fr)}
+ [data-interface=sky] .app.collapsed{grid-template-columns:0 minmax(0,1fr)}
+ [data-interface=sky] .rail{grid-area:1/1/2/3;display:flex;flex-direction:row;align-items:center;padding:9px clamp(20px,5vw,80px);gap:12px;background:linear-gradient(100deg,#eef5ff,#e7effc,#f6f9ff);border-bottom:1px solid #dce6f7;overflow:visible}
+ [data-interface=sky] .interface-brand{display:block;font-size:24px;font-weight:650;color:#175cd3;white-space:nowrap}
+ [data-interface=sky] .interface-new{display:block;order:2;background:#175cd3;color:#fff;border:0;border-radius:9px;font-size:13px;font-weight:650;padding:8px 14px;white-space:nowrap}
+ [data-interface=sky] .railnav{display:flex;justify-content:center;align-items:center;gap:6px;flex:1;width:auto;margin:0}
+ [data-interface=sky] .railnav .iconbtn{width:auto;height:38px;flex-direction:row;gap:6px;padding:6px 12px;border-radius:8px}
+ [data-interface=sky] .railnav .rail-label{font-size:13px;font-weight:550}
+ [data-interface=sky] .sidebar{grid-area:2/1/3/2;padding:16px}
+ [data-interface=sky] .sidebar .brand{display:none}
+ [data-interface=sky] #mainWorkspace{grid-area:2/2/3/3}
+ [data-interface=sky] .top{min-height:54px}
+}
+@media(max-width:930px){
+ :is([data-interface=nebula],[data-interface=sky]) .app,:is([data-interface=nebula],[data-interface=sky]) .app.collapsed{grid-template-columns:77px 0 minmax(0,1fr)}
+ :is([data-interface=nebula],[data-interface=sky]) .rail{border-right:1px solid var(--line);padding:12px 4px}
+ :is([data-interface=nebula],[data-interface=sky]) .sidebar{left:77px;border:1px solid var(--line)}
+ :is([data-interface=nebula],[data-interface=sky]) .sidebar.open{visibility:visible;transform:none;padding:20px 14px}
+}
+@media(max-width:620px){
+ :is([data-interface=nebula],[data-interface=sky]) .home-view .welcome{padding:15px 11px}
+ :is([data-interface=nebula],[data-interface=sky]) .home-view .composer,:is([data-interface=nebula],[data-interface=sky]) .composer{padding:8px 8px 12px}
+ :is([data-interface=nebula],[data-interface=sky]) .home-view .composebox,:is([data-interface=nebula],[data-interface=sky]) .composebox{padding:8px;gap:4px}
+ :is([data-interface=nebula],[data-interface=sky]) .interface-composer-tools button{padding:5px;font-size:14px}
+ :is([data-interface=nebula],[data-interface=sky]) .interface-composer-tools span{display:none}
+ [data-interface=nebula] .nebula-prompts{grid-template-columns:1fr;gap:6px;margin-top:13px}
+ [data-interface=nebula] .alt-prompt{min-height:0;flex-direction:row;align-items:center;padding:8px 10px;font-size:12px;gap:8px}
+ [data-interface=nebula] .alt-prompt span{margin:0}
+ :is([data-interface=nebula],[data-interface=sky]) .top{padding:8px 6px;gap:3px}
+ :is([data-interface=nebula],[data-interface=sky]) .top-actions{gap:4px}
+ :is([data-interface=nebula],[data-interface=sky]) .interface-intro h2{font-size:29px}
+}
+@media(max-width:540px){
+ :is([data-interface=nebula],[data-interface=sky]) .app,:is([data-interface=nebula],[data-interface=sky]) .app.collapsed{grid-template-columns:63px 0 minmax(0,1fr)}
+ :is([data-interface=nebula],[data-interface=sky]) .sidebar{left:63px}
+}
+/* Match navigation accents to the selected interface instead of the original pink. */
+[data-interface=nebula] .railnav :is(.image-studio-open,.gallery-open){color:#d7c5e4}
+[data-interface=sky] .railnav :is(.image-studio-open,.gallery-open){color:#334155}
+:is([data-interface=nebula],[data-interface=sky]) .railnav .iconbtn.active{color:var(--pink)}
+[data-interface=nebula] .home-view .nebula-intro h2{font-weight:580}
+[data-interface=nebula] .live-orb{background:radial-gradient(circle at 30% 15%,#ddb7ff,#9e63d5 35%,#593b81 65%,#372341);border-color:#b76dff}
+[data-interface=sky] .live-orb{background:radial-gradient(circle at 30% 15%,#fff,#92baf9 35%,#4e86e4 65%,#175cd3);border-color:#c5dbff}
+@media(max-width:420px){
+ :is([data-interface=nebula],[data-interface=sky]) .topgroup{display:none}
+ :is([data-interface=nebula],[data-interface=sky]) .top{justify-content:flex-end}
+}

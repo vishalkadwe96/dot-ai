@@ -1,0 +1,29 @@
+/* Clearly labeled compact navigation; the work tools occupy the main workspace. */
+.app{grid-template-columns:88px 220px minmax(0,1fr)}
+.app.collapsed{grid-template-columns:88px 0 minmax(0,1fr)}
+.rail{padding:13px 4px;gap:10px;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.railnav{gap:6px;width:100%;justify-items:center;margin:auto 0}
+.railnav .iconbtn{width:100%;height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:5px 1px;line-height:1;border:1px solid transparent;font-size:19px;font-weight:600;border-radius:13px}
+.railnav .iconbtn .rail-icon{height:22px;display:grid;place-items:center;line-height:1}
+.railnav .iconbtn svg{width:19px;height:19px;flex:none}
+.railnav .iconbtn .rail-label{font-size:10px;line-height:1.2;letter-spacing:-.015em;font-weight:650;white-space:nowrap}
+.railnav .iconbtn.active{background:linear-gradient(145deg,#efdaea,#dce8f1);border-color:#e1c8e0;color:#704c85;box-shadow:0 3px 10px #90729b12}
+.railnav .iconbtn:hover{border-color:#e2cde5}
+.railnav .iconbtn:focus-visible{outline:2px solid #ab6cb4;outline-offset:1px}
+.railnav .secondary-rail{display:none}
+[data-theme=dark] .railnav .iconbtn.active{color:#e8bdeb;background:#4c3d58;border-color:#655172}
+#toolHost{flex:1;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;padding:21px 24px 26px;background:radial-gradient(ellipse at 5% 5%,#fff1f3b0,transparent 55%),radial-gradient(ellipse at 99% 80%,#f3dfed9a,transparent 50%);display:flex;flex-direction:column;align-items:stretch}
+#toolHost.hidden{display:none}
+#mainWorkspace:not([data-workspace="chat"]):is([data-workspace="images"],[data-workspace="gallery"],[data-workspace="knowledge"])>.workspace{display:none}
+#toolHost .workspace-tool{position:static;inset:auto;max-width:1040px;width:100%;max-height:none;height:auto;min-width:0;overflow:visible;margin:0 auto;padding:24px;border:1px solid #ffffffdb;box-shadow:0 10px 34px #835f8d12;border-radius:22px;flex:none;box-sizing:border-box;color:var(--ink)}
+#toolHost .workspace-tool[open]:not([hidden]){display:block}
+#toolHost .workspace-tool[hidden]{display:none!important}
+#toolHost .workspace-tool .image-canvas{min-height:260px}
+#toolHost .workspace-tool .image-canvas img{max-height:52dvh}
+#toolHost .workspace-tool .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}
+#toolHost .workspace-tool .gallery-full-image{max-height:64dvh}
+[data-theme=dark] #toolHost{background:linear-gradient(145deg,#29253b,#292c44)}
+[data-theme=dark] #toolHost .workspace-tool{border-color:#51415c;box-shadow:none}
+@media(max-height:690px){.railnav{gap:3px}.railnav .iconbtn{height:51px}.rail{gap:7px;padding:8px 3px}}
+@media(max-width:930px){.app,.app.collapsed{grid-template-columns:77px 0 minmax(0,1fr)}.sidebar{left:77px}.railnav .iconbtn{height:53px}.railnav .iconbtn .rail-label{font-size:10px}#toolHost{padding:14px}#toolHost .workspace-tool{padding:18px}}
+@media(max-width:540px){.app,.app.collapsed{grid-template-columns:63px 0 minmax(0,1fr)}.sidebar{left:63px}.rail{margin-left:3px;padding:8px 2px}.railnav .iconbtn{height:47px;gap:2px;font-size:16px}.railnav .iconbtn svg{width:17px;height:17px}.railnav .iconbtn .rail-label{font-size:9px}#toolHost{padding:7px}#toolHost .workspace-tool{padding:13px;border-radius:15px}#toolHost .workspace-tool .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#toolHost .workspace-tool .image-canvas{min-height:140px}.top-actions{gap:4px}.topgroup{font-size:12px}.top{gap:4px}}

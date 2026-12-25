@@ -1,0 +1,16 @@
+.attach-btn{width:39px;height:39px;display:grid;place-items:center;flex:none;border:1px solid #eddfec;border-radius:50%;color:#865c91;background:#fbf2fa;cursor:pointer;transition:background .15s}
+.attach-btn:hover,.attach-btn:focus-visible{background:#f4def0;outline:2px solid #bd8ac2;outline-offset:2px}
+.file-panel{max-width:780px;margin:0 auto 12px;padding:13px 15px;border:1px solid #ead6e9;border-radius:18px;background:#fff9;color:var(--ink)}
+.file-panel.hidden,.file-model.hidden{display:none}
+.file-head{display:flex;align-items:center;gap:10px}
+.file-symbol{display:grid;place-items:center;flex:none;width:34px;height:34px;background:#f5dcef;border-radius:11px;color:#8a4d91;font-size:18px}
+.file-title{flex:1;min-width:0;display:grid;gap:3px}.file-title strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-title small,.file-panel>small{font-size:11px;color:var(--muted)}
+.file-remove{border:none;background:transparent;color:var(--muted);font-size:23px;cursor:pointer}
+.file-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 5px}
+.file-actions button{border:1px solid #ead4e6;padding:7px 10px;border-radius:14px;background:#fff9;color:var(--ink);cursor:pointer;font:inherit;font-size:12px}
+.file-actions button:hover{background:#f9e4f3}.file-model{display:flex;align-items:center;gap:7px;font-size:12px;margin:8px 0;color:var(--ink)}
+.file-error{font-size:12px;color:#a62e58;max-width:780px;margin:0 auto 4px}.file-error:empty{display:none}
+.message-attachment{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+[data-theme=dark] .file-panel,[data-theme=dark] .attach-btn,[data-theme=dark] .file-actions button{background:#363046;border-color:#53445e;color:var(--ink)}[data-theme=dark] .file-symbol{background:#574160;color:#e7c4ed}
+@media(max-width:560px){.attach-btn{width:33px;height:33px}.file-panel{padding:9px;margin-bottom:8px}.file-actions button{font-size:11px}.file-panel>small{font-size:10px}}
